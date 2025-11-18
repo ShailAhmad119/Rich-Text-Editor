@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Editor</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="head">
+        <input type="text" id="FileName" placeholder="FileName" />
+
+        <select class="select">
+          <option value="" selected hidden>File</option>
+          <option value="new">New</option>
+          <option value="save-text">Save as text</option>
+          <option value="save-pdf">Save as pdf</option>
+        </select>
+
+        <select class="select" onchange="formatDoc('formatBlock', this.value)">
+          <option value="" selected hidden>Format</option>
+          <option value="H1">H1</option>
+          <option value="H2">H2</option>
+          <option value="H3">H3</option>
+          <option value="H4">H4</option>
+          <option value="H5">H5</option>
+          <option value="H6">H6</option>
+          <option value="P">Paragraph</option>
+        </select>
+
+        <select class="select" onchange="formatDoc('fontSize', this.value)">
+          <option value="" selected hidden>Font size</option>
+          <option value="1">Extra Small</option>
+          <option value="2">Small</option>
+          <option value="3">Medium</option>
+          <option value="4">Large</option>
+          <option value="5">Extra Large</option>
+          <option value="6">Big</option>
+          <option value="7">Huge</option>
+        </select>
+
+        <div class="color">
+          <span>Color</span>
+          <input type="color" onchange="formatDoc('foreColor', this.value)" />
+        </div>
+
+        <div class="color">
+          <span>Background</span>
+          <input type="color" onchange="formatDoc('hiliteColor', this.value)" />
+        </div>
+      </div>
+
+      <div class="btn-toolbar">
+        <button onclick="formatDoc('undo')"><i class="fa-solid fa-rotate-left"></i></button>
+        <button onclick="formatDoc('redo')"><i class="fa-solid fa-rotate-right"></i></button>
+        <button onclick="formatDoc('bold')"><i class="fa-solid fa-bold"></i></button>
+        <button onclick="formatDoc('italic')"><i class="fa-solid fa-italic"></i></button>
+        <button onclick="formatDoc('underline')"><i class="fa-solid fa-underline"></i></button>
+        <button onclick="formatDoc('strikethrough')"><i class="fa-solid fa-strikethrough"></i></button>
+        <button onclick="formatDoc('justifyLeft')"><i class="fa-solid fa-align-left"></i></button>
+        <button onclick="formatDoc('justifyCenter')"><i class="fa-solid fa-align-center"></i></button>
+        <button onclick="formatDoc('justifyRight')"><i class="fa-solid fa-align-right"></i></button>
+        <button onclick="formatDoc('justifyFull')"><i class="fa-solid fa-align-justify"></i></button>
+        <button onclick="formatDoc('insertOrderedList')"><i class="fa-solid fa-list-ol"></i></button>
+        <button onclick="formatDoc('insertUnorderedList')"><i class="fa-solid fa-list"></i></button>
+        <button onclick="formatDoc('createLink', prompt('Enter URL'))"><i class="fa-solid fa-link"></i></button>
+        <button onclick="formatDoc('unlink')"><i class="fa-solid fa-link-slash"></i></button>
+        <button onclick="formatDoc('formatBlock', 'pre')"><i class="fa-solid fa-code"></i></button>
+      </div>
+    </div>
+
+    <div id="content" contenteditable="true"></div>
+  </div>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
